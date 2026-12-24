@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: arabia-erp-backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://arabia:${DB_PASSWORD:-CHANGE_THIS_PASSWORD}@database:5432/arabia_erp
+    restart: unless-stopped
+    depends_on:
+      - database
+
+  database:
+    image: postgres:16
+    container_name: arabia-erp-database
+    environment:
+      POSTGRES_DB: arabia_erp
+      POSTGRES_USER: arabia
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-CHANGE_THIS_PASSWORD}
+    volumes:
+      - arabia_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  arabia_data:
