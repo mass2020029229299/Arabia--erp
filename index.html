@@ -1,48 +1,80 @@
-<!DOCTYPE html><html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b35">
 <title>العربية ERP</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f4f8;color:#222}
-header{background:#142b4a;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0;color:#d8e4f3}
-.container{padding:18px;max-width:1100px;margin:auto}
-.welcome{background:white;padding:20px;border-radius:12px;margin-bottom:20px}
-.welcome h2{color:#142b4a;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.card{background:white;padding:23px 10px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #00000012;cursor:pointer;border:1px solid #e5e9ef}
-.card span{font-size:30px;display:block;margin-bottom:12px}
-.card strong{color:#142b4a;font-size:16px}
-.card:hover{background:#eaf1fa}
-footer{text-align:center;padding:25px;color:#777}
+body{margin:0;background:#f3f6f5;font-family:Tahoma,Arial,sans-serif;color:#20312e}
+header{background:linear-gradient(120deg,#102f2b,#1b5b4e);color:white;padding:24px 18px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.symbol{width:46px;height:46px;border:1px solid #ffffff55;border-radius:13px;display:grid;place-items:center;font-size:25px}
+h1{font-size:22px;margin:0 0 5px}
+header p{font-size:12px;color:#d1e3dc;margin:0}
+.badge{font-size:12px;background:#ffffff18;border:1px solid #ffffff30;padding:9px 13px;border-radius:22px}
+main{max-width:1100px;margin:auto;padding:20px}
+.welcome{background:white;border:1px solid #e3eae7;border-radius:18px;padding:22px;margin-top:-5px;box-shadow:0 8px 24px #173e3210}
+h2{font-size:20px;color:#123b35;margin:0 0 10px}
+.welcome p{font-size:14px;color:#71817d;line-height:2;margin:0}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 13px}
+.heading h3{font-size:17px;color:#123b35;margin:0}
+.heading span{font-size:11px;color:#71817d}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:white;border:1px solid #e3eae7;border-radius:15px;padding:16px}
+.stat div{font-size:12px;color:#71817d}
+.stat strong{display:block;font-size:22px;color:#123b35;margin:12px 0}
+.stat small{font-size:10px;color:#71817d}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:white;border:1px solid #e3eae7;border-radius:15px;padding:18px 10px;text-align:center;min-height:120px}
+.icon{font-size:27px;margin-bottom:10px}
+.card strong{display:block;font-size:14px;color:#123b35}
+.card small{display:block;font-size:11px;color:#71817d;margin-top:9px}
+.note{background:#fff9e9;border:1px solid #f0e2bb;color:#705a28;border-radius:12px;padding:13px;font-size:11px;line-height:2;margin-top:22px}
+footer{text-align:center;padding:25px;color:#87938f;font-size:11px}
+@media(max-width:600px){main{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:800px){.modules{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<h1>العربية ERP</h1>
-<p>نظام تخطيط موارد المؤسسات المتكامل</p>
+<div class="top">
+<div class="logo">
+<div class="symbol">ع</div>
+<div><h1>العربية ERP</h1><p>نظام إدارة موارد المؤسسات</p></div>
+</div>
+<div class="badge">نسخة تأسيسية قيد التطوير</div>
+</div>
 </header>
-<div class="container">
-<div class="welcome">
+<main>
+<section class="welcome">
 <h2>مرحباً بك في العربية ERP</h2>
-<p>نظام متكامل لإدارة الحسابات والمبيعات والمشتريات والمخزون.</p>
-</div>
-<div class="grid">
-<div class="card"><span>📊</span><strong>لوحة التحكم</strong></div>
-<div class="card"><span>💰</span><strong>الحسابات</strong></div>
-<div class="card"><span>🛒</span><strong>المبيعات</strong></div>
-<div class="card"><span>📦</span><strong>المشتريات</strong></div>
-<div class="card"><span>🏬</span><strong>المستودعات</strong></div>
-<div class="card"><span>👥</span><strong>العملاء</strong></div>
-<div class="card"><span>🤝</span><strong>الموردون</strong></div>
-<div class="card"><span>🏦</span><strong>الصناديق والبنوك</strong></div>
-<div class="card"><span>📈</span><strong>التقارير</strong></div>
-<div class="card"><span>⚙️</span><strong>الإعدادات</strong></div>
-</div>
-</div>
-<footer>العربية ERP © 2026 - جميع الحقوق محفوظة</footer>
+<p>منصة موحدة لتنظيم أعمال المؤسسة وإدارة الحسابات والمبيعات والمشتريات والمخزون والموارد البشرية من مكان واحد.</p>
+</section>
+<div class="heading"><h3>ملخص النظام</h3><span>لوحة عرض أولية</span></div>
+<section class="stats">
+<div class="stat"><div>المبيعات</div><strong>—</strong><small>ستظهر بعد ربط البيانات</small></div>
+<div class="stat"><div>المشتريات</div><strong>—</strong><small>ستظهر بعد ربط البيانات</small></div>
+<div class="stat"><div>رصيد الصندوق</div><strong>—</strong><small>ستظهر بعد ربط البيانات</small></div>
+<div class="stat"><div>الأصناف</div><strong>—</strong><small>ستظهر بعد ربط البيانات</small></div>
+</section>
+<div class="heading"><h3>أقسام البرنامج</h3><span>الهيكل الرئيسي</span></div>
+<section class="modules">
+<div class="card"><div class="icon">📊</div><strong>لوحة التحكم</strong><small>ملخص نشاط المؤسسة</small></div>
+<div class="card"><div class="icon">📒</div><strong>الحسابات</strong><small>دليل الحسابات والقيود</small></div>
+<div class="card"><div class="icon">🧾</div><strong>المبيعات</strong><small>فواتير البيع والمرتجعات</small></div>
+<div class="card"><div class="icon">🛒</div><strong>المشتريات</strong><small>فواتير الشراء والمرتجعات</small></div>
+<div class="card"><div class="icon">📦</div><strong>المستودعات</strong><small>الأصناف والحركة والجرد</small></div>
+<div class="card"><div class="icon">👥</div><strong>العملاء والموردون</strong><small>إدارة بيانات الأطراف</small></div>
+<div class="card"><div class="icon">💵</div><strong>الصناديق والبنوك</strong><small>القبض والصرف والتحويلات</small></div>
+<div class="card"><div class="icon">📈</div><strong>التقارير</strong><small>التقارير المالية والإدارية</small></div>
+<div class="card"><div class="icon">🧑‍💼</div><strong>الموظفون والرواتب</strong><small>شؤون الموظفين والاستحقاقات</small></div>
+<div class="card"><div class="icon">⚙️</div><strong>الإعدادات</strong><small>بيانات المؤسسة والعملات</small></div>
+</section>
+<div class="note">تنبيه: هذه الواجهة تصميم أولي للعرض فقط. الأقسام والأرقام ليست متصلة بعد بقاعدة البيانات، ولا تنفذ معاملات محاسبية حتى يكتمل ربط الخادم واختباره.</div>
+</main>
+<footer>العربية ERP © 2026 — جميع الحقوق محفوظة</footer>
 </body>
 </html>
