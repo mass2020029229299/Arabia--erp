@@ -358,3 +358,67 @@ def create_purchase(data: PurchaseInput, db: Session = Depends(get_db)):
 @app.get("/purchases")
 def list_purchases(company_id: int, db: Session = Depends(get_db)):
     return db.query(PurchaseInvoice).filter_by(company_id=company_id).order_by(PurchaseInvoice.id.desc()).all()
+# ---------- Partners: Search and Update ----------
+
+class PartnerUpdate(BaseModel):
+    company_id: int
+    name: str
+    partner_type: str
+    phone: str = ""
+
+@app.get("/partners/search")
+def search_partners(
+    company_id: int,
+    q: str = "",
+    partner_type: str = "",
+    db: Session = Depends(get_db)
+):
+    query = db.query(Partner).filter(
+        Partner.company_id == company_id
+    )
+
+    if q.strip():
+        query = query.filter(Partner.name.ilike(f"%{q.strip()}%"))
+
+    if partner_type in ("customer", "supplier"):
+        query = query.filter(Partner.partner_type == partner_type)
+
+    return query.order_by(Partner.id.desc()).all()
+
+
+@app.put("/partners/{partner_id}")
+def update_partner(
+    partner_id: int,
+    data: PartnerUpdate,
+    db: Session = Depends(get_db)
+):
+    if data.partner_type not in ("customer", "supplier"):
+        raise HTTPException(400, "نوع الطرف غير صحيح")
+
+    item = db.query(Partner).filter_by(
+        id=partner_id,
+        company_id=data.company_id
+    ).first()
+
+    if not item:
+        raise HTTPException(404, "العميل أو المورد غير موجود")
+
+    if not data.name.strip():
+        raise HTTPException(400, "الاسم مطلوب")
+
+    item.name = data.name.strip()
+    item.partner_type = data.partner_type
+    item.phone = data.phone.strip()
+
+    db.commit()
+    db.refresh(item)
+
+    return {
+        "message": "تم تحديث البيانات بنجاح",
+        "partner": {
+            "id": item.id,
+            "name": item.name,
+            "partner_type": item.partner_type,
+            "phone": item.phone
+        }
+    }
